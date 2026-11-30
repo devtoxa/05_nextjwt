@@ -52,5 +52,11 @@ export async function loginAction (prevState:any, formData :FormData) {
     maxAge : 60*30 //30분 (Spring Boot JWT 만료 시간과 일치)
   });
   redirect('/dashboard')
-
 }  
+
+//3. 로그아웃
+export async function logoutAction () {
+  const cookieStore = await cookies();
+  cookieStore.delete('accessToken');
+  redirect('/login')
+} 
