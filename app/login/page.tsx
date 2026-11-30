@@ -1,14 +1,17 @@
+"use client"
+
 import { useActionState } from "react"
-import { signupAction } from "../actions/auth"
+import { loginAction } from "../actions/auth"
 
 export default function LoginPage() {
-  const isPending = false
- // const [state, formAction,isPending] = useActionState(signupAction,null)
+ // useActionState는 폼 액션의 실행 결과에 따라 컴포넌트 상태를 업데이트하고 
+ //대기상태(isPending)를 함께 관리해 주는 React19의 공식 hook
+  const [state, formAction,isPending] = useActionState(loginAction,null)
   return(
    <div className="max-w-sm mx-auto mt-20 p-6 border rounded-lg shadow-sm">
     <h1 className="text-2xl font-bold mb-6">로그인</h1>
 
-    <form className="flex flex-col gap-4">
+    <form action={formAction}  className="flex flex-col gap-4">
       <input name="email"
             type="email"
             placeholder="이메일"
